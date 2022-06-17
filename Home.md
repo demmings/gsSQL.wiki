@@ -1,0 +1,12 @@
+Welcome to the gsSQL wiki!
+
+# What is **gsSQL** - SUMMARY
+* It is javascript that is intended to be used within the Google Apps Script environment.
+* It can be used from your existing scripts to perform SQL SELECT queries in a format which is familiar to many people.
+* The existing google sheet function **QUERY**, is only available as a sheet function.  It cannot be used from the apps script.
+* It can also be used as a custom google sheets function, just like the **QUERY**, but has more flexibility.
+* The **QUERY** command references columns by their column letter.  Not only is this hard to understand.  i.e.
+
+`SELECT B,  sum(H), sum(E)  where F matches " &`
+`ArrayFormula("'"&textjoin(".*|",1,".*"& query(budgetIncomeCategories, "select K where K <> '' label K ''", -1) )&".*'") &`
+`" and B >= date '" & TEXT(DATEVALUE(startIncomeDate),"yyyy-mm-dd") & "' and B <= date '" & TEXT(DATEVALUE(endIncomeDate),"yyyy-mm-dd") & "' group by B pivot G label sum(E) 'Net', sum(H) 'Gross'`
