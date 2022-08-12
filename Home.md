@@ -13,7 +13,7 @@ Welcome to the gsSQL wiki!
 
 * Rewritten, looks like this:
 
-`gsSQL("[['mastertransactions', 'Master Transactions!$A$1:$I'],['budgetCategories','budgetIncomeCategoriesTable']]", "select transaction_date as 'Transaction Date', sum(gross) as Gross, sum(amount) as Net from mastertransactions where transaction_date >=  '" & TEXT(DATEVALUE(startIncomeDate),"mm/dd/yyyy") & "' and transaction_date <= '" & TEXT(DATEVALUE(endIncomeDate),"mm/dd/yyyy") & "' and expense_category in (select income from budgetcategories where income <> '') group by transaction_date pivot account", true)`
+`gsSQL("['mastertransactions', 'Master Transactions!$A$1:$I'],['budgetCategories','budgetIncomeCategoriesTable']", "select transaction_date as 'Transaction Date', sum(gross) as Gross, sum(amount) as Net from mastertransactions where transaction_date >=  '" & TEXT(DATEVALUE(startIncomeDate),"mm/dd/yyyy") & "' and transaction_date <= '" & TEXT(DATEVALUE(endIncomeDate),"mm/dd/yyyy") & "' and expense_category in (select income from budgetcategories where income <> '') group by transaction_date pivot account", true)`
 
 * It is also very brittle.  What happens when I insert a new column somewhere before column 'K'?  All of my existing queries break.  I hate making even minor sheet changes, fearing my code starts failing all over the place.
 
