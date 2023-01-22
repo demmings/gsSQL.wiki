@@ -13,7 +13,7 @@ Welcome to the gsSQL wiki!
 
 * Rewritten, looks like this:
 
-`gsSQL( "select transaction_date as 'Transaction Date', sum(gross) as Gross, sum(amount) as Net from mastertransactions where transaction_date >= ? and transaction_date <= ? and expense_category in (select income from budgetcategories where income <> '') group by transaction_date pivot account", {{"mastertransactions", "Master Transactions!$A$1:$I", 60}; {"budgetCategories", "budgetIncomeCategoriesTable", 3600}}, true, startIncomeDate, endIncomeDate)`
+`gsSQL( "select transaction_date as 'Transaction Date', sum(gross) as Gross, sum(amount) as Net from mastertransactions where transaction_date >= ?1 and transaction_date <= ?2 and expense_category in (select income from budgetcategories where income <> '') group by transaction_date pivot account", {{"mastertransactions", "Master Transactions!$A$1:$I", 60}; {"budgetCategories", "budgetIncomeCategoriesTable", 3600}}, true, startIncomeDate, endIncomeDate)`
 
 - **startIncomeDate**, **endIncomeDate** - are named ranges that reference a date on the sheet.
 
